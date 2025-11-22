@@ -1,0 +1,135 @@
+#include<bits/stdc++.h>
+using namespace std;
+
+struct SinhVien{
+    string Hoten;
+    string MSSV;
+    int NamSinh;
+    float GPA;
+    SinhVien* next;
+};
+
+struct DSSV{
+    SinhVien* firstSV;
+};
+
+int DSSV_length(DSSV* DS){
+    SinhVien* p = DS->firstSV;
+    int k = 0;
+    while (p!= NULL){
+        k++;
+        p = p->next;
+    }
+    return k;
+}
+
+void Dsach_SV (DSSV* DS){
+    SinhVien* p = DS->firstSV;
+    int i = DSSV_length(DS);
+    cout << "\n Do dai danh sach: " << i << endl;
+    while (p != NULL){
+        cout << " SV thu \t" << i;
+        cout << "\n Ho va ten: " << p->Hoten;
+        cout << "\n MSSV: " << p->MSSV;
+        cout << "\n Nam sinh: " << p-> NamSinh;
+        cout << "\n GPA: " << p->GPA << "\n";
+        p = p->next;
+        i--;
+    }
+    cout << endl;
+}
+
+int GreaterThan_3_2 (DSSV* DS){
+    SinhVien* p = DS->firstSV;
+    int count = 0;
+    while (p!= NULL){
+        if (p->GPA > 3.2)
+            count ++;
+        p = p->next;   
+    }
+    return count ;
+}
+
+void ThemSinhvien (DSSV* DS, SinhVien* sv){
+    sv->next = DS->firstSV;
+    DS->firstSV = sv;
+}
+
+void Sapxep_GPA (DSSV* DS){
+    for (SinhVien* i = DS->firstSV; i != NULL; i = i->next){
+        for (SinhVien* j = i->next; j !=NULL; j = j->next){
+            if (i->GPA < j->GPA){      
+                swap(i->GPA, j->GPA);
+                swap(i->Hoten, j->Hoten);
+                swap(i->MSSV, j->MSSV);
+                swap(i->NamSinh, j->NamSinh);
+            }
+        }
+    }
+}
+
+void ChenGPA_2_4(DSSV* DS){
+    SinhVien* sv = new SinhVien();
+    sv->GPA = 2.4;
+    sv->Hoten = "Nguyen Van Khang";
+    sv->MSSV = "202414141";
+    sv->NamSinh = 2006;
+    sv->next = NULL;
+
+    if (DS->firstSV == NULL || DS->firstSV->GPA < 2.4){
+        ThemSinhvien(DS, sv);
+        return;
+    }
+
+    SinhVien*p = DS->firstSV;
+    while (p->next !=NULL && p->next->GPA >= 2.4){
+        p = p->next;
+    }
+
+    sv->next = p->next;
+    p->next = sv;
+}
+
+int main (){
+    DSSV DS;
+    DS.firstSV = NULL;
+
+    SinhVien* sv1 = new SinhVien();
+    sv1->Hoten = "Nguyen Van Loc";
+    sv1->MSSV = "202412345";
+    sv1->NamSinh = 2006;
+    sv1->GPA = 3.5;
+    sv1->next = NULL;
+
+    SinhVien* sv2 = new SinhVien();
+    sv2->Hoten = "Phan Thi Mai";
+    sv2->MSSV = "20231489";
+    sv2->NamSinh = 2005;
+    sv2->GPA = 2.3;
+    sv2->next = NULL;
+
+    SinhVien* sv3 = new SinhVien();
+    sv3->Hoten = "Le Manh Hung";
+    sv3->MSSV = "202411223";
+    sv3->NamSinh = 2006;
+    sv3->GPA = 3.9;
+    sv3->next = NULL;
+
+    ThemSinhvien(&DS, sv1);
+    ThemSinhvien(&DS, sv2);
+    ThemSinhvien(&DS, sv3);
+
+    Dsach_SV(&DS);
+
+    cout << "\n So sinh vien co gpa > 3.2: " << GreaterThan_3_2(&DS);
+
+    Sapxep_GPA(&DS);
+    cout << "\n Danh sach sau khi sap xep theo gpa la:";
+    Dsach_SV(&DS);
+
+    ChenGPA_2_4(&DS);
+    cout << "\n Danh sach sau khi chen sinh vien co gpa 2.4 la:";
+    Dsach_SV(&DS);
+
+    return 0;
+}
